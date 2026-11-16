@@ -1,6 +1,6 @@
-# PhytoReg
+# PhytoRegLM
 
-PhytoReg is a two-stage plant regulatory model with a **shared spatial pathway and task-adaptive readouts**. It predicts signal, peaks, positional profiles and window totals across 37 species and 1,356 experimental tracks.
+The `phytoreg` Python package provides inference for PhytoRegLM, a two-stage plant regulatory model with a **shared spatial pathway and task-adaptive readouts**. It predicts signal, peaks, positional profiles and window totals across 37 species and 1,356 experimental tracks.
 
 The first stage encodes DNA and estimates regulatory activity. The second stage combines these predictions with spatial context and frozen sequence features. Histone, OCR and TF share the spatial pathway and have task-specific readouts. `peak_logits` is the complete model's final peak prediction.
 
@@ -59,7 +59,7 @@ phytoreg predict weights/PhytoReg --input inputs.npz --output predictions.npz --
 phytoreg tracks weights/PhytoReg --species arabidopsis_thaliana --output tracks.tsv
 ```
 
-Every command loads the complete model. FASTA output includes coordinate tables, per-track bedGraph and whole-window totals. NPZ input contains `dna`, `track_indices`, and optional `track_valid_mask` and `position_valid_mask`. Output paths must be new. See the [inference guide](docs/inference.md) for examples, coordinates, masks and units.
+Prediction uses the complete model. For FASTA input, `--dry-run` previews the planned outputs using the model configuration and track catalog. FASTA output includes coordinate tables, per-track bedGraph and whole-window totals. NPZ input contains `dna`, `track_indices`, and optional `track_valid_mask` and `position_valid_mask`. Output paths must be new. See the [inference guide](docs/inference.md) for examples, coordinates, masks and units.
 
 ## Complete model bundle
 
